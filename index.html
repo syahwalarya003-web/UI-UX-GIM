@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Desainer UI/UX untuk Gim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6C5CE7;
+            --secondary-color: #A29BFE;
+            --accent-color: #FF9F43;
+            --dark-color: #2D3436;
+            --light-color: #F9F9F9;
+            --sidebar-width: 320px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: var(--light-color); min-height: 100vh; overflow-x: hidden; line-height: 1.6; }
+        .presentation-container { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: rgba(26, 26, 46, 0.95); padding: 24px; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100; overflow-y: auto; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+        .logo-container { margin-bottom: 32px; }
+        .main-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; }
+        .logo-text h2 { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.8rem; color: var(--light-color); margin-bottom: 5px; }
+        .logo-text p { color: var(--secondary-color); font-size: 0.9rem; }
+        .slide-navigation { flex-grow: 1; margin-bottom: 30px; }
+        .slide-navigation h3 { color: var(--secondary-color); margin-bottom: 20px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+        .slide-list { display: flex; flex-direction: column; gap: 8px; }
+        .slide-nav-item { padding: 12px 16px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: all 0.3s ease; background: rgba(255, 255, 255, 0.05); border-left: 3px solid transparent; }
+        .slide-nav-item:hover { background: rgba(108, 92, 231, 0.1); transform: translateX(5px); }
+        .slide-nav-item.active { background: rgba(108, 92, 231, 0.2); border-left-color: var(--primary-color); }
+        .nav-number { font-family: 'Orbitron', sans-serif; font-weight: 600; color: var(--primary-color); font-size: 0.9rem; min-width: 25px; }
+        .nav-title { font-size: 0.95rem; color: var(--light-color); }
+        .slide-controls { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; }
+        .progress-bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; margin-bottom: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 8.33%; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); border-radius: 3px; transition: width 0.5s ease; }
+        .progress-text { font-size: 0.9rem; color: var(--secondary-color); text-align: center; }
+        .control-buttons { display: flex; gap: 12px; margin-bottom: 20px; }
+        .control-btn { flex: 1; padding: 12px; background: rgba(108, 92, 231, 0.2); border: 1px solid rgba(108, 92, 231, 0.3); color: var(--light-color); border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; font-weight: 500; transition: all 0.3s ease; }
+        .control-btn:hover { background: rgba(108, 92, 231, 0.3); transform: translateY(-2px); }
+        .presentation-area { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; max-width: calc(100% - var(--sidebar-width)); height: 100vh; overflow-y: auto; }
+        .slides-container { position: relative; min-height: 100%; }
+        .slide { display: none; animation: fadeIn 0.8s ease-out; min-height: calc(100vh - 60px); }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-content { max-width: 1200px; margin: 0 auto; width: 100%; }
+        .slide-header { margin-bottom: 40px; text-align: center; }
+        .slide-title { font-size: 2.8rem; margin-bottom: 15px; color: var(--light-color); }
+        .slide-title .highlight { color: var(--primary-color); position: relative; }
+        .slide-title .highlight::after { content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 8px; background: rgba(108, 92, 231, 0.2); z-index: -1; }
+        .slide-subtitle { font-size: 1.2rem; color: var(--secondary-color); max-width: 800px; margin: 0 auto; }
+        .title-section { text-align: center; padding: 40px 0; min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .main-title { font-size: 3.5rem; margin-bottom: 20px; color: var(--light-color); }
+        .main-title .highlight { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .subtitle { font-size: 1.3rem; color: var(--secondary-color); max-width: 700px; margin: 0 auto 40px; line-height: 1.6; }
+        .title-stats { display: flex; justify-content: center; gap: 40px; margin: 40px 0; flex-wrap: wrap; }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 5px; }
+        .stat-label { color: #A0A0A0; font-size: 0.9rem; }
+        
+        /* Team Styles */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .team-member { background: rgba(255, 255, 255, 0.05); border-radius: 16px; overflow: hidden; transition: all 0.3s ease; border: 1px solid rgba(108, 92, 231, 0.1); }
+        .team-member:hover { transform: translateY(-10px); border-color: var(--primary-color); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .member-photo-container { position: relative; height: 250px; overflow: hidden; }
+        .member-photo { width: 100%; height: 100%; background-size: cover; background-position: center; background-color: #2D3436; display: flex; align-items: center; justify-content: center; color: var(--secondary-color); font-size: 4rem; }
+        .member-badge { position: absolute; top: 15px; right: 15px; width: 40px; height: 40px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .member-info { padding: 25px; }
+        .member-name { font-size: 1.4rem; margin-bottom: 8px; color: var(--light-color); }
+        .member-role { color: var(--primary-color); font-weight: 500; margin-bottom: 15px; font-size: 1rem; }
+        .member-desc { color: rgba(255, 255, 255, 0.8); margin-bottom: 20px; line-height: 1.5; font-size: 0.95rem; }
+        .member-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .skill { background: rgba(108, 92, 231, 0.1); color: var(--secondary-color); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(108, 92, 231, 0.2); }
+        
+        .team-stats { display: flex; justify-content: center; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+        .team-stat { text-align: center; }
+        .team-stat-number { font-size: 2.2rem; font-weight: 700; color: var(--accent-color); margin-bottom: 5px; }
+        .team-stat-label { color: #A0A0A0; font-size: 0.9rem; }
+        
+        .definition-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .definition-card { background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 30px; border-top: 5px solid transparent; height: 100%; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .service-card { background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 25px; text-align: center; transition: all 0.3s ease; border: 1px solid rgba(108, 92, 231, 0.1); }
+        .service-card:hover { transform: translateY(-8px); border-color: var(--primary-color); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .service-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; color: white; }
+        .service-title { font-size: 1.3rem; margin-bottom: 15px; color: var(--light-color); }
+        .service-desc { color: rgba(255, 255, 255, 0.8); margin-bottom: 20px; line-height: 1.5; font-size: 0.95rem; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .portfolio-item { background: rgba(255, 255, 255, 0.05); border-radius: 16px; overflow: hidden; transition: all 0.3s ease; }
+        .portfolio-item:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        
+        /* Form styles */
+        .form-input { width: 100%; padding: 15px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: var(--light-color); font-size: 1rem; transition: all 0.3s ease; margin-bottom: 15px; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); background: rgba(255, 255, 255, 0.15); }
+        
+        @media (max-width: 1024px) {
+            .presentation-container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; padding: 20px; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+            .presentation-area { margin-left: 0; max-width: 100%; padding: 20px; height: auto; }
+            .slide-title { font-size: 2.2rem; }
+            .main-title { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .slide-title { font-size: 1.8rem; }
+            .main-title { font-size: 2.2rem; }
+            .subtitle, .slide-subtitle { font-size: 1.1rem; }
+            .team-grid, .services-grid, .portfolio-grid, .tech-grid, .advantages-grid, .pricing-grid, .stats-grid, .contact-container { grid-template-columns: 1fr; }
+            .member-photo-container { height: 200px; }
+        }
+        @media (max-width: 480px) {
+            .member-photo-container { height: 180px; }
+            .member-photo { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="main-logo">
+                    <div class="logo-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="logo-text"><h2>GameUX</h2><p>Design Studio</p></div>
+                </div>
+            </div>
+            
+            <div class="slide-navigation">
+                <h3><i class="fas fa-bars"></i> Daftar Slide</h3>
+                <div class="slide-list">
+                    <div class="slide-nav-item active" data-slide="0"><span class="nav-number">01</span><span class="nav-title">Judul Presentasi</span></div>
+                    <div class="slide-nav-item" data-slide="1"><span class="nav-number">02</span><span class="nav-title">Tim Desainer</span></div>
+                    <div class="slide-nav-item" data-slide="2"><span class="nav-number">03</span><span class="nav-title">Apa itu UI/UX Gim?</span></div>
+                    <div class="slide-nav-item" data-slide="3"><span class="nav-number">04</span><span class="nav-title">Layanan Kami</span></div>
+                    <div class="slide-nav-item" data-slide="4"><span class="nav-number">05</span><span class="nav-title">Proses Desain</span></div>
+                    <div class="slide-nav-item" data-slide="5"><span class="nav-number">06</span><span class="nav-title">Portfolio</span></div>
+                    <div class="slide-nav-item" data-slide="6"><span class="nav-number">07</span><span class="nav-title">Teknologi</span></div>
+                    <div class="slide-nav-item" data-slide="7"><span class="nav-number">08</span><span class="nav-title">Testimoni</span></div>
+                    <div class="slide-nav-item" data-slide="8"><span class="nav-number">09</span><span class="nav-title">Keunggulan</span></div>
+                    <div class="slide-nav-item" data-slide="9"><span class="nav-number">10</span><span class="nav-title">Paket Layanan</span></div>
+                    <div class="slide-nav-item" data-slide="10"><span class="nav-number">11</span><span class="nav-title">Pencapaian</span></div>
+                    <div class="slide-nav-item" data-slide="11"><span class="nav-number">12</span><span class="nav-title">Kontak Kami</span></div>
+                </div>
+            </div>
+            
+            <div class="slide-controls">
+                <div class="progress-container">
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <div class="progress-text">Slide <span id="current-slide-num">1</span> dari 12</div>
+                </div>
+                <div class="control-buttons">
+                    <button id="prev-btn" class="control-btn"><i class="fas fa-arrow-left"></i><span>Sebelumnya</span></button>
+                    <button id="next-btn" class="control-btn"><span>Berikutnya</span><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </nav>
+        
+        <main class="presentation-area">
+            <div class="slides-container">
+                <!-- Slide 1: Judul -->
+                <section class="slide active" id="slide-1">
+                    <div class="slide-content">
+                        <div class="title-section">
+                            <h1 class="main-title">Jasa Desainer <span class="highlight">UI/UX</span> untuk Gim</h1>
+                            <p class="subtitle">Menciptakan Pengalaman Bermain yang Tak Terlupakan Melalui Desain yang Intuitif dan Menawan</p>
+                            <div class="title-stats">
+                                <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Proyek Selesai</div></div>
+                                <div class="stat-item"><div class="stat-number">8+</div><div class="stat-label">Tahun Pengalaman</div></div>
+                                <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Kepuasan Klien</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 2: Tim -->
+                <section class="slide" id="slide-2">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Tim <span class="highlight">Desainer</span> Profesional Kami</h2>
+                            <p class="slide-subtitle">Ahli UI/UX dengan spesialisasi dalam desain gim yang imersif</p>
+                        </div>
+                        <div class="team-grid">
+                            <!-- Member 1: Amar Syarif Ar Rayyan -->
+                            <div class="team-member">
+                                <div class="member-photo-container">
+                                    <div class="member-photo" style="background-color: #FF6B6B;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="member-badge">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Amar Syarif Ar Rayyan</h3>
+                                    <p class="member-role">Lead UI Designer & Art Director</p>
+                                    <p class="member-desc">Spesialis desain visual dan antarmuka untuk gim mobile dan RPG. 5+ tahun pengalaman.</p>
+                                    <div class="member-skills">
+                                        <span class="skill">Figma</span>
+                                        <span class="skill">Adobe XD</span>
+                                        <span class="skill">Illustrator</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Member 2: Rafa Dzaki Jummayil -->
+                            <div class="team-member">
+                                <div class="member-photo-container">
+                                    <div class="member-photo" style="background-color: #48DBFB;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="member-badge">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Rafa Dzaki Jummayil</h3>
+                                    <p class="member-role">UX Researcher & Interaction Designer</p>
+                                    <p class="member-desc">Ahli dalam analisis perilaku pemain dan desain interaksi yang intuitif. Background psikologi kognitif.</p>
+                                    <div class="member-skills">
+                                        <span class="skill">User Testing</span>
+                                        <span class="skill">Analytics</span>
+                                        <span class="skill">Prototyping</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Member 3: Syahwal Arya Saputra -->
+                            <div class="team-member">
+                                <div class="member-photo-container">
+                                    <div class="member-photo" style="background-color: #FFD32A;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="member-badge">
+                                        <i class="fas fa-palette"></i>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Syahwal Arya Saputra</h3>
+                                    <p class="member-role">Visual Designer & Animator</p>
+                                    <p class="member-desc">Spesialis dalam desain karakter, environment, dan animasi UI untuk pengalaman yang dinamis.</p>
+                                    <div class="member-skills">
+                                        <span class="skill">After Effects</span>
+                                        <span class="skill">Blender</span>
+                                        <span class="skill">Photoshop</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Member 4: Taufik Ilham Pamungkas -->
+                            <div class="team-member">
+                                <div class="member-photo-container">
+                                    <div class="member-photo" style="background-color: #A3CB38;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="member-badge">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Taufik Ilham Pamungkas</h3>
+                                    <p class="member-role">UX Engineer & Technical Designer</p>
+                                    <p class="member-desc">Ahli implementasi desain dalam engine gim dan pengembangan prototipe interaktif.</p>
+                                    <div class="member-skills">
+                                        <span class="skill">Unity</span>
+                                        <span class="skill">Unreal Engine</span>
+                                        <span class="skill">JavaScript</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-stats">
+                            <div class="team-stat">
+                                <div class="team-stat-number">8</div>
+                                <div class="team-stat-label">Tahun Pengalaman Gabungan</div>
+                            </div>
+                            <div class="team-stat">
+                                <div class="team-stat-number">120+</div>
+                                <div class="team-stat-label">Proyek Gim Diselesaikan</div>
+                            </div>
+                            <div class="team-stat">
+                                <div class="team-stat-number">15</div>
+                                <div class="team-stat-label">Penghargaan Industri</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 3: Definisi -->
+                <section class="slide" id="slide-3">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Apa itu <span class="highlight">UI/UX</span> untuk Gim?</h2>
+                            <p class="slide-subtitle">Memahami perbedaan dan hubungan antara User Interface dan User Experience</p>
+                        </div>
+                        <div class="definition-container">
+                            <div class="definition-card ui-card">
+                                <div class="definition-header">
+                                    <div class="definition-icon"><i class="fas fa-eye"></i></div>
+                                    <h3>User Interface (UI)</h3>
+                                </div>
+                                <div class="definition-content">
+                                    <p>Segala elemen visual yang pemain lihat dan interaksi di dalam gim:</p>
+                                    <ul>
+                                        <li>Menu, tombol, dan ikon</li>
+                                        <li>HUD (Head-Up Display)</li>
+                                        <li>Tipografi dan skema warna</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="definition-card ux-card">
+                                <div class="definition-header">
+                                    <div class="definition-icon"><i class="fas fa-user-check"></i></div>
+                                    <h3>User Experience (UX)</h3>
+                                </div>
+                                <div class="definition-content">
+                                    <p>Pengalaman keseluruhan dan emosi yang dirasakan pemain saat bermain:</p>
+                                    <ul>
+                                        <li>Kemudahan belajar kontrol</li>
+                                        <li>Alur permainan yang logis</li>
+                                        <li>Kepuasan dan keterlibatan emosional</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 4: Layanan -->
+                <section class="slide" id="slide-4">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Layanan <span class="highlight">Desain</span> Kami</h2>
+                            <p class="slide-subtitle">Solusi lengkap untuk semua kebutuhan UI/UX gim Anda</p>
+                        </div>
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                                <h3 class="service-title">UI Design Lengkap</h3>
+                                <p class="service-desc">Desain antarmuka yang menarik dan fungsional untuk semua layar gim.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-search"></i></div>
+                                <h3 class="service-title">UX Research & Testing</h3>
+                                <p class="service-desc">Analisis mendalam perilaku pemain untuk pengalaman optimal.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <h3 class="service-title">Mobile Game UI/UX</h3>
+                                <p class="service-desc">Desain khusus untuk gim mobile dengan kontrol touchscreen.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-tv"></i></div>
+                                <h3 class="service-title">PC/Console UI/UX</h3>
+                                <p class="service-desc">Desain untuk platform PC dan konsol dengan kontrol gamepad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 5: Proses -->
+                <section class="slide" id="slide-5">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Proses <span class="highlight">Desain</span> Kami</h2>
+                            <p class="slide-subtitle">Metodologi terstruktur untuk hasil maksimal</p>
+                        </div>
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-search"></i></div>
+                                <h3 class="service-title">1. Research</h3>
+                                <p class="service-desc">Analisis audiens, kompetitor, dan tren desain terkini.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+                                <h3 class="service-title">2. Wireframe</h3>
+                                <p class="service-desc">Pembuatan kerangka dasar dan struktur antarmuka.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                                <h3 class="service-title">3. Design</h3>
+                                <p class="service-desc">Aplikasi elemen visual dan styling.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-cube"></i></div>
+                                <h3 class="service-title">4. Prototype</h3>
+                                <p class="service-desc">Pengembangan prototipe interaktif.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-vial"></i></div>
+                                <h3 class="service-title">5. Testing</h3>
+                                <p class="service-desc">Pengujian dengan pengguna dan penyempurnaan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 6: Portfolio -->
+                <section class="slide" id="slide-6">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Portfolio <span class="highlight">Kami</span></h2>
+                            <p class="slide-subtitle">Beberapa proyek gim yang telah kami desain UI/UX-nya</p>
+                        </div>
+                        <div class="portfolio-grid">
+                            <div class="portfolio-item">
+                                <div class="portfolio-content">
+                                    <h3 class="portfolio-title">Dragon's Legacy</h3>
+                                    <p class="portfolio-desc">Desain UI/UX untuk gim RPG mobile dengan 1M+ downloads dan rating 4.8 di Play Store.</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <div class="portfolio-content">
+                                    <h3 class="portfolio-title">Mind Maze Adventure</h3>
+                                    <p class="portfolio-desc">Desain antarmuka untuk gim puzzle dengan mekanik unik dan onboarding yang intuitif.</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <div class="portfolio-content">
+                                    <h3 class="portfolio-title">Ocean Explorer</h3>
+                                    <p class="portfolio-desc">Desain visual dan UX untuk gim adventure bawah laut dengan sistem inventory yang kompleks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 7: Teknologi -->
+                <section class="slide" id="slide-7">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Teknologi & <span class="highlight">Tools</span></h2>
+                            <p class="slide-subtitle">Software dan teknologi terbaru yang kami gunakan</p>
+                        </div>
+                        <div class="tech-grid">
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fab fa-figma"></i></div>
+                                <h3 class="service-title">Figma</h3>
+                                <p class="service-desc">Design, prototyping, collaboration</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fab fa-unity"></i></div>
+                                <h3 class="service-title">Unity Engine</h3>
+                                <p class="service-desc">UI implementation, prototyping</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                                <h3 class="service-title">Adobe Creative Suite</h3>
+                                <p class="service-desc">Photoshop, Illustrator, After Effects</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 8: Testimoni -->
+                <section class="slide" id="slide-8">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Testimoni <span class="highlight">Klien</span></h2>
+                            <p class="slide-subtitle">Apa kata klien tentang hasil desain UI/UX kami</p>
+                        </div>
+                        <div class="definition-card">
+                            <div class="definition-content">
+                                <p>"Desain UI dari tim GameUX membuat gim RPG mobile kami mendapatkan rating 4.8 di App Store. Retention rate pemain meningkat 45% setelah implementasi desain baru mereka."</p>
+                                <p><strong>Budi Santoso</strong> - CEO, DragonForge Games</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 9: Keunggulan -->
+                <section class="slide" id="slide-9">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Keunggulan <span class="highlight">Kami</span></h2>
+                            <p class="slide-subtitle">Mengapa memilih jasa desain UI/UX gim dari tim kami</p>
+                        </div>
+                        <div class="advantages-grid">
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-rocket"></i></div>
+                                <h3 class="service-title">Proses Cepat</h3>
+                                <p class="service-desc">Waktu pengerjaan 30% lebih cepat dari rata-rata industri.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-users"></i></div>
+                                <h3 class="service-title">Tim Lengkap</h3>
+                                <p class="service-desc">Tim multidisplin dengan spesialisasi UI, UX, research, dan implementation.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-medal"></i></div>
+                                <h3 class="service-title">Kualitas Premium</h3>
+                                <p class="service-desc">Desain dengan standar industri AAA game.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon"><i class="fas fa-comments"></i></div>
+                                <h3 class="service-title">Komunikasi Intensif</h3>
+                                <p class="service-desc">Update berkala dan komunikasi transparan sepanjang proyek.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Slide 10: Paket -->
+                <section class="slide" id="slide-10">
+                    <div class="slide-content">
+                        <div class="slide-header">
+                            <h2 class="slide-title">Paket <span class="highlight">Layanan</span></h2>
+                            <p class="slide-subtitle">Pilih paket yang sesuai dengan kebutuhan dan budget proyek gim Anda</p>
+                        </div>
+                        <div class="pricing-grid">
+                            <div class="service-card">
+                                <h3 class="service-title">Starter</h3>
+                                <div class="stat-number">Rp 15jt</div>
+                                <p class="service-desc">UI Design untuk 5 layar utama, basic wireframing, 3 sesi revisi</p>
+                            </div>
+                            <div class="service-card">
+                                <h3 class="service-title">Professional</h3>
+                                <div class="stat-number">Rp 30jt</div>
+                                <p class="service-desc">UI/UX Design lengkap, interactive prototyping, 5 sesi revisi</p>
+                            </div>
+                            <div class="service-card">
+                                <h3 class="service-title">Enterprise</h3>
+                                <div class="stat-number">Rp 50jt+</div>
+                                <p class="service-desc">Semua fitur Professional, dedicated team, unlimited revisi</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const slideNavItems = document.querySelectorAll('.slide-nav-item');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideNum = document.getElementById('current-slide-num');
+            const progressFill = document.querySelector('.progress-fill');
+            
+            let currentSlideIndex = 0;
+            const totalSlides = slides.length;
+            
+            function updateSlideDisplay() {
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[currentSlideIndex].classList.add('active');
+                
+                slideNavItems.forEach((item, index) => {
+                    if (index === currentSlideIndex) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+                
+                currentSlideNum.textContent = currentSlideIndex + 1;
+                const progressPercentage = ((currentSlideIndex + 1) / totalSlides) * 100;
+                progressFill.style.width = `${progressPercentage}%`;
+                
+                prevBtn.disabled = currentSlideIndex === 0;
+                nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+                document.querySelector('.presentation-area').scrollTop = 0;
+            }
+            
+            function goToPrevSlide() {
+                if (currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    updateSlideDisplay();
+                }
+            }
+            
+            function goToNextSlide() {
+                if (currentSlideIndex < totalSlides - 1) {
+                    currentSlideIndex++;
+                    updateSlideDisplay();
+                }
+            }
+            
+            function goToSlide(index) {
+                if (index >= 0 && index < totalSlides) {
+                    currentSlideIndex = index;
+                    updateSlideDisplay();
+                }
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', goToPrevSlide);
+            nextBtn.addEventListener('click', goToNextSlide);
+            
+            slideNavItems.forEach((item, index) => {
+                item.addEventListener('click', () => goToSlide(index));
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+                
+                switch(e.key) {
+                    case 'ArrowLeft': e.preventDefault(); goToPrevSlide(); break;
+                    case 'ArrowRight': case ' ': e.preventDefault(); goToNextSlide(); break;
+                }
+            });
+            
+            // Initialize
+            updateSlideDisplay();
+           
+        });
+    </script>
+</body>
+</html>
